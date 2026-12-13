@@ -8,8 +8,9 @@ from pathlib import Path
 import streamlit as st
 
 # ---------------------------------------------------------------------
-# Page setup
+# PAGE SETUP
 # ---------------------------------------------------------------------
+
 st.set_page_config(
     page_title="GradeLift Study Planner",
     page_icon="✦",
@@ -29,12 +30,15 @@ CREAM = "#FFFCF8"
 MUTED = "#716982"
 LINE = "#E8DDF6"
 
+
 # ---------------------------------------------------------------------
-# Global styling
+# GLOBAL STYLING
 # ---------------------------------------------------------------------
+
 st.markdown(
     f"""
     <style>
+
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 
     :root {{
@@ -51,6 +55,7 @@ st.markdown(
     }}
 
     /* Main background */
+
     .stApp {{
         background:
             radial-gradient(
@@ -64,40 +69,31 @@ st.markdown(
                 transparent 35%
             ),
             var(--cream);
+
         color: var(--ink);
     }}
 
-    #MainMenu, footer, header {{ visibility: hidden; }}
-    [data-testid="stHeader"] {{ height: 0; }}
+    #MainMenu, footer, header {{
+        visibility: hidden;
+    }}
+
+    [data-testid="stHeader"] {{
+        height: 0;
+    }}
 
     .block-container {{
         max-width: 1120px;
         padding: 1.2rem 1.25rem 3rem 1.25rem;
     }}
 
-    /* Header */
-    .topbar {{
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        padding: .35rem 0 1.2rem 0;
-        border-bottom: 1px solid rgba(33,21,54,.10);
-        margin-bottom: 2.5rem;
-    }}
 
-    .brand-fallback {{
-        font-family: 'Manrope', sans-serif;
-        color: var(--ink);
-        font-size: 1.55rem;
-        font-weight: 800;
-        letter-spacing: -1.2px;
-    }}
+    /* HEADER */
 
     .navlinks {{
         display: flex;
         gap: 1.6rem;
         align-items: center;
+        justify-content: flex-end;
         font-weight: 700;
         color: #5E5471;
         font-size: .95rem;
@@ -112,7 +108,17 @@ st.markdown(
         color: var(--purple);
     }}
 
-    /* Hero */
+    .brand-fallback {{
+        font-family: 'Manrope', sans-serif;
+        color: var(--ink);
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -1.2px;
+    }}
+
+
+    /* HERO SECTION */
+
     .hero {{
         text-align: center;
         padding: 1.2rem 0 3.7rem 0;
@@ -145,7 +151,13 @@ st.markdown(
     }}
 
     .gradient-text {{
-        background: linear-gradient(95deg, #7138D8 5%, #A64CD7 52%, #E16C9B 100%);
+        background: linear-gradient(
+            95deg,
+            #7138D8 5%,
+            #A64CD7 52%,
+            #E16C9B 100%
+        );
+
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
@@ -166,7 +178,9 @@ st.markdown(
         margin-top: 1.1rem;
     }}
 
-    /* Streamlit buttons */
+
+    /* BUTTONS */
+
     div.stButton > button {{
         width: 100%;
         min-height: 3.55rem;
@@ -199,7 +213,9 @@ st.markdown(
         color: var(--ink);
     }}
 
-    /* Sections */
+
+    /* SECTION HEADINGS */
+
     .section {{
         padding: 3.3rem 0 1.5rem 0;
     }}
@@ -234,15 +250,17 @@ st.markdown(
         line-height: 1.7;
     }}
 
-    /* Feature cards */
+
+    /* FEATURE CARDS */
+
     .feature-card {{
-        height: 100%;
         min-height: 190px;
         background: rgba(255,255,255,.88);
         border: 1.5px solid var(--line);
         border-radius: 22px;
         padding: 1.35rem;
         box-shadow: 0 8px 22px rgba(46,25,79,.045);
+        margin-bottom: .5rem;
     }}
 
     .feature-icon {{
@@ -252,9 +270,9 @@ st.markdown(
         align-items: center;
         justify-content: center;
         border-radius: 14px;
-        background: var(--lavender, #EDE4FF);
+        background: var(--lavender);
         color: var(--purple);
-        font-size: 1.25rem;
+        font-size: 1.1rem;
         font-weight: 800;
         margin-bottom: .85rem;
     }}
@@ -273,7 +291,9 @@ st.markdown(
         margin: 0;
     }}
 
-    /* How it works */
+
+    /* HOW IT WORKS */
+
     .steps-wrap {{
         max-width: 760px;
         margin: 0 auto;
@@ -329,7 +349,9 @@ st.markdown(
         margin: 0;
     }}
 
-    /* Closing section */
+
+    /* CLOSING SECTION */
+
     .closing {{
         background: var(--ink);
         color: #FFFFFF;
@@ -364,25 +386,18 @@ st.markdown(
         font-size: .86rem;
     }}
 
-    /* Mobile refinements */
+
+    /* MOBILE RESPONSIVENESS */
+
     @media (max-width: 640px) {{
 
         .block-container {{
             padding: .8rem 1rem 2rem 1rem;
         }}
 
-        .topbar {{
-            margin-bottom: 1.4rem;
-            padding-bottom: .8rem;
-        }}
-
         .navlinks {{
-            gap: .85rem;
-            font-size: .78rem;
-        }}
-
-        .brand-fallback {{
-            font-size: 1.25rem;
+            gap: .65rem;
+            font-size: .76rem;
         }}
 
         .hero {{
@@ -390,6 +405,7 @@ st.markdown(
         }}
 
         .hero h1 {{
+            font-size: clamp(2.7rem, 11vw, 4rem);
             letter-spacing: -1.8px;
         }}
 
@@ -400,7 +416,6 @@ st.markdown(
 
         .feature-card {{
             min-height: 0;
-            margin-bottom: .2rem;
         }}
 
         .steps-wrap {{
@@ -422,19 +437,36 @@ st.markdown(
             top: 48px;
         }}
     }}
+
+    @media (max-width: 380px) {{
+
+        .navlinks {{
+            gap: .4rem;
+            font-size: .68rem;
+        }}
+
+    }}
+
     </style>
     """,
     unsafe_allow_html=True,
 )
 
+
 # ---------------------------------------------------------------------
-# Header / brand
+# HEADER / BRAND
 # ---------------------------------------------------------------------
-left, right = st.columns([1.15, 1.4], vertical_alignment="center")
+
+left, right = st.columns(
+    [1.15, 1.4],
+    vertical_alignment="center"
+)
 
 with left:
+
     if LOGO_PATH.exists():
         st.image(str(LOGO_PATH), width=165)
+
     else:
         st.markdown(
             '<div class="brand-fallback">GradeLift</div>',
@@ -442,6 +474,7 @@ with left:
         )
 
 with right:
+
     st.markdown(
         """
         <div class="navlinks">
@@ -454,13 +487,18 @@ with right:
         unsafe_allow_html=True,
     )
 
+
 # ---------------------------------------------------------------------
-# Hero
+# HERO SECTION
 # ---------------------------------------------------------------------
+
 st.markdown(
     """
-    <section class="hero">
-        <div class="eyebrow">✦ &nbsp; Your smarter study companion</div>
+    <div class="hero">
+
+        <div class="eyebrow">
+            ✦ &nbsp; Your smarter study companion
+        </div>
 
         <h1>
             Your academic life,<br>
@@ -472,7 +510,8 @@ st.markdown(
             GradeLift helps university students organise courses, manage academic
             workload and build realistic study habits — with room for rest.
         </p>
-    </section>
+
+    </div>
     """,
     unsafe_allow_html=True,
 )
@@ -480,6 +519,7 @@ st.markdown(
 cta1, cta2, spacer = st.columns([1, 1, 1.15])
 
 with cta1:
+
     if st.button(
         "Get started for free  →",
         type="primary",
@@ -490,6 +530,7 @@ with cta1:
         )
 
 with cta2:
+
     if st.button(
         "I already have an account",
         type="secondary",
@@ -508,15 +549,23 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
 # ---------------------------------------------------------------------
-# Features
+# FEATURES SECTION
 # ---------------------------------------------------------------------
-st.markdown('<div id="features"></div>', unsafe_allow_html=True)
+
+st.markdown(
+    '<div id="features"></div>',
+    unsafe_allow_html=True,
+)
 
 st.markdown(
     """
-    <section class="section">
-        <div class="section-kicker">Everything in one place</div>
+    <div class="section">
+
+        <div class="section-kicker">
+            Everything in one place
+        </div>
 
         <h2>
             A better way to stay<br>
@@ -527,7 +576,8 @@ st.markdown(
             Bring your academic workload together and turn it into a plan
             you can realistically follow.
         </p>
-    </section>
+
+    </div>
     """,
     unsafe_allow_html=True,
 )
@@ -569,32 +619,46 @@ for start in range(0, len(features), 2):
 
     c1, c2 = st.columns(2, gap="medium")
 
-    for col, item in zip((c1, c2), features[start:start+2]):
+    for col, item in zip((c1, c2), features[start:start + 2]):
 
         number, title, description = item
 
         with col:
+
             st.markdown(
                 f"""
                 <div class="feature-card">
-                    <div class="feature-icon">{number}</div>
+
+                    <div class="feature-icon">
+                        {number}
+                    </div>
+
                     <h3>{title}</h3>
+
                     <p>{description}</p>
+
                 </div>
                 """,
                 unsafe_allow_html=True,
             )
 
+
 # ---------------------------------------------------------------------
-# How it works
+# HOW IT WORKS SECTION
 # ---------------------------------------------------------------------
-st.markdown('<div id="how-it-works"></div>', unsafe_allow_html=True)
+
+st.markdown(
+    '<div id="how-it-works"></div>',
+    unsafe_allow_html=True,
+)
 
 st.markdown(
     """
-    <section class="section">
+    <div class="section">
 
-        <div class="section-kicker">Simple to get started</div>
+        <div class="section-kicker">
+            Simple to get started
+        </div>
 
         <h2>
             From scattered tasks<br>
@@ -606,52 +670,68 @@ st.markdown(
             to making steady progress.
         </p>
 
-    </section>
+    </div>
 
     <div class="steps-wrap">
 
         <div class="step">
+
             <div class="step-number">1</div>
+
             <div>
                 <h3>Add your courses and topics</h3>
+
                 <p>
                     Start with the courses you're taking now.
                     You can add more topics whenever you need to.
                 </p>
             </div>
+
         </div>
 
         <div class="step">
+
             <div class="step-number">2</div>
+
             <div>
                 <h3>Add your study materials</h3>
+
                 <p>
                     Record pages, slides, videos or questions so the
                     planner can understand the size of your workload.
                 </p>
             </div>
+
         </div>
 
         <div class="step">
+
             <div class="step-number">3</div>
+
             <div>
                 <h3>Generate your study plan</h3>
+
                 <p>
                     Build a daily timetable around your available time,
                     priorities, study pace and essential breaks.
                 </p>
             </div>
+
         </div>
 
         <div class="step">
+
             <div class="step-number">4</div>
+
             <div>
                 <h3>Track progress and adjust</h3>
+
                 <p>
                     Record what you completed, reschedule unfinished
                     work and keep your plan realistic.
                 </p>
             </div>
+
         </div>
 
     </div>
@@ -659,10 +739,15 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
+
 # ---------------------------------------------------------------------
-# About / closing CTA
+# ABOUT / CLOSING SECTION
 # ---------------------------------------------------------------------
-st.markdown('<div id="about"></div>', unsafe_allow_html=True)
+
+st.markdown(
+    '<div id="about"></div>',
+    unsafe_allow_html=True,
+)
 
 st.markdown(
     """
